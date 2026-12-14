@@ -13,6 +13,7 @@ EpubTheme _$EpubThemeFromJson(Map<String, dynamic> json) => EpubTheme(
   foregroundColor: const ColorConverter().fromJson(
     json['foregroundColor'] as String?,
   ),
+  customCss: json['customCss'] as Map<String, dynamic>?,
   themeType: $enumDecode(_$EpubThemeTypeEnumMap, json['themeType']),
 );
 
@@ -21,6 +22,7 @@ Map<String, dynamic> _$EpubThemeToJson(EpubTheme instance) => <String, dynamic>{
     instance.backgroundDecoration,
   ),
   'foregroundColor': const ColorConverter().toJson(instance.foregroundColor),
+  'customCss': instance.customCss,
   'themeType': _$EpubThemeTypeEnumMap[instance.themeType]!,
 };
 

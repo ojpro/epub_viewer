@@ -17,6 +17,10 @@ class EpubDisplaySettings {
   /// Default reading direction
   EpubDefaultDirection defaultDirection;
 
+  /// Whether the book's own page direction (its metadata) wins over
+  /// [defaultDirection]. When false, [defaultDirection] is always used.
+  bool followBookDirection;
+
   /// Allow or disallow scripted content
   bool allowScriptedContent;
 
@@ -39,6 +43,7 @@ class EpubDisplaySettings {
     this.flow = EpubFlow.paginated,
     this.allowScriptedContent = false,
     this.defaultDirection = EpubDefaultDirection.ltr,
+    this.followBookDirection = true,
     this.snap = true,
     this.useSnapAnimationAndroid = false,
     this.manager = EpubManager.continuous,
