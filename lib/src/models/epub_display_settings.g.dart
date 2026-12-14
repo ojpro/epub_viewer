@@ -22,7 +22,6 @@ EpubDisplaySettings _$EpubDisplaySettingsFromJson(Map<String, dynamic> json) =>
             json['defaultDirection'],
           ) ??
           EpubDefaultDirection.ltr,
-      followBookDirection: json['followBookDirection'] as bool? ?? true,
       snap: json['snap'] as bool? ?? true,
       useSnapAnimationAndroid:
           json['useSnapAnimationAndroid'] as bool? ?? false,
@@ -41,7 +40,6 @@ Map<String, dynamic> _$EpubDisplaySettingsToJson(
   'spread': _$EpubSpreadEnumMap[instance.spread]!,
   'flow': _$EpubFlowEnumMap[instance.flow]!,
   'defaultDirection': _$EpubDefaultDirectionEnumMap[instance.defaultDirection]!,
-  'followBookDirection': instance.followBookDirection,
   'allowScriptedContent': instance.allowScriptedContent,
   'manager': _$EpubManagerEnumMap[instance.manager]!,
   'snap': instance.snap,

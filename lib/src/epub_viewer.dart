@@ -602,7 +602,6 @@ class _EpubViewerState extends State<EpubViewer> {
     String direction =
         widget.displaySettings?.defaultDirection.name ??
         EpubDefaultDirection.ltr.name;
-    bool followBookDirection = displaySettings.followBookDirection;
     int fontSize = displaySettings.fontSize;
 
     bool useCustomSwipe =
@@ -620,7 +619,7 @@ class _EpubViewerState extends State<EpubViewer> {
 
     webViewController?.evaluateJavascript(
       source:
-          'loadBook([${data.join(',')}], "$cfi", $xpathParam, "$manager", "$flow", "$spread", $snap, $allowScripted, "$direction", $useCustomSwipe, "${null}", "$foregroundColor", "$fontSize", $clearSelectionOnPageChange, ${widget.selectAnnotationRange}, $customCss, $followBookDirection)',
+          'loadBook([${data.join(',')}], "$cfi", $xpathParam, "$manager", "$flow", "$spread", $snap, $allowScripted, "$direction", $useCustomSwipe, "${null}", "$foregroundColor", "$fontSize", $clearSelectionOnPageChange, ${widget.selectAnnotationRange}, $customCss)',
     );
   }
 
