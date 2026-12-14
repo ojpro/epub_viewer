@@ -1,3 +1,7 @@
+## 1.2.11
+- Fix right-to-left books stuck in scrolled flow: `check()` mirrored the vertical scroll offset as if it were a horizontal one, so the next section was never appended
+- Fix right-to-left books skipping pages or stopping between two in paginated flow: `erase()` of a view before the visible ones now shifts the scroll by its width when `scrollLeft` runs negative
+
 ## 1.2.10
 - Fix scrolled flow jumping when a section is prepended: disable browser scroll anchoring on `.epub-container` so epub.js's own compensation is the only one applied (Chromium/Android WebView compensated twice)
 - Fix `relocated` being swallowed while a finished selection exists: removed the selection guard, whose revert branch could never run
