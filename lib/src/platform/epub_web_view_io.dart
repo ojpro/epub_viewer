@@ -36,6 +36,9 @@ class IoEpubWebViewController implements EpubWebViewController {
 
   final InAppWebViewController _controller;
 
+  /// The flutter_inappwebview controller this bridge drives.
+  InAppWebViewController get inAppWebViewController => _controller;
+
   @override
   Future<dynamic> callMethod(String name, [List<dynamic> args = const []]) {
     final encoded = args.map(_encodeArg).join(',');
