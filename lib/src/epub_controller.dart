@@ -118,9 +118,18 @@ class EpubController {
   }
 
   ///Adds a underline annotation
-  void addUnderline({required String cfi}) {
+  void addUnderline({
+    ///Cfi string of the desired location
+    required String cfi,
+
+    ///Colour of the underline stroke
+    Color color = Colors.yellow,
+
+    ///Width of the underline stroke, in CSS pixels
+    double width = 3,
+  }) {
     checkEpubLoaded();
-    webViewController?.callMethod('addUnderLine', [cfi]);
+    webViewController?.callMethod('addUnderLine', [cfi, color.toHex(), width.toString()]);
   }
 
   ///Removes a highlight from epub viewer
