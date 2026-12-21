@@ -232,7 +232,9 @@ class EpubViewer extends StatefulWidget {
 
   /// Callback fired when the book cannot be opened, with an
   /// [EpubLoadException]: the source failed to load (missing file or asset,
-  /// HTTP error, no network) or the file is not a valid EPUB.
+  /// HTTP error, no network), the file is not a valid EPUB, or its first page
+  /// can't be displayed. Called at most once per load. An [initialCfi] the
+  /// book no longer has is not an error: the book opens at its start.
   ///
   /// When null, the error is reported through [FlutterError.reportError].
   final ValueChanged<EpubLoadException>? onLoadError;
