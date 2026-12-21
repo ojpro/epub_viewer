@@ -203,7 +203,19 @@ class _IoEpubViewState extends State<_IoEpubView> {
               }
             : null,
         shouldOverrideUrlLoading: (controller, navigationAction) async {
-          return NavigationActionPolicy.ALLOW;
+          // A link or script inside the book must never navigate the reader's
+          // main frame away from it. The page itself (a local file, or the
+          // localhost server on macOS) and the book's frames (about:/data:/
+          // blob:) still load: on iOS the page's initial load comes through
+          // here too, and cancelling it leaves the viewer blank.
+          final target = navigationAction.request.url;
+          final isOwnPage =
+              target == null ||
+              const {'file', 'about', 'data', 'blob'}.contains(target.scheme) ||
+              (isMacOs && target.host == 'localhost' && target.port == port);
+          return navigationAction.isForMainFrame && !isOwnPage
+              ? NavigationActionPolicy.CANCEL
+              : NavigationActionPolicy.ALLOW;
         },
         onReceivedError: (controller, request, error) {
           if (kDebugMode) {
@@ -223,22 +235,25 @@ class _IoEpubViewState extends State<_IoEpubView> {
           // On iPad, long press creates a selection but events don't fire.
           // Trigger a JavaScript check for the selection after a short delay
           // and then poll periodically while handles may be dragged.
+          // The view can be gone by then (the reader closed): stop, and drop
+          // the error of a call that reaches a torn-down WebView.
           Future.delayed(const Duration(milliseconds: 300), () {
-            controller.evaluateJavascript(
-              source: 'checkSelectionAfterLongPress()',
-            );
+            if (!mounted) return;
+            controller
+                .evaluateJavascript(source: 'checkSelectionAfterLongPress()')
+                .catchError((_) {});
 
             var checkCount = 0;
             const maxChecks = 67; // 67 * 150ms = ~10 seconds
             Timer.periodic(const Duration(milliseconds: 150), (timer) {
               checkCount++;
-              if (checkCount > maxChecks) {
+              if (checkCount > maxChecks || !mounted) {
                 timer.cancel();
                 return;
               }
-              controller.evaluateJavascript(
-                source: 'checkSelectionPeriodically()',
-              );
+              controller
+                  .evaluateJavascript(source: 'checkSelectionPeriodically()')
+                  .catchError((_) {});
             });
           });
         },
