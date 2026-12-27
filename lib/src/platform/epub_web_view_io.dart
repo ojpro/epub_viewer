@@ -8,6 +8,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../models/epub_context_menu.dart';
 import '../server/epub_book_server.dart';
+import 'book_touch_recognizer.dart';
 import 'epub_web_view_interface.dart';
 
 /// Maps the package-owned [EpubContextMenu] to the plugin's native menu.
@@ -264,9 +265,10 @@ class _IoEpubViewState extends State<_IoEpubView> {
           Factory<VerticalDragGestureRecognizer>(
             () => VerticalDragGestureRecognizer(),
           ),
-          Factory<LongPressGestureRecognizer>(
-            () => LongPressGestureRecognizer(
-              duration: const Duration(milliseconds: 30),
+          Factory<BookTouchRecognizer>(
+            () => BookTouchRecognizer(
+              isPlatformBackSwipe: (position) =>
+                  mounted && startsBackSwipe(context, position),
             ),
           ),
         },
