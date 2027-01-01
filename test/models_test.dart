@@ -95,6 +95,16 @@ void main() {
     expect(chapters.single.subitems.single.href, 'ch1a.xhtml');
   });
 
+  test('chapters with no id, href or title are still read', () {
+    final chapters = parseChapterList([
+      {'title': 'One', 'href': 'ch1.xhtml', 'id': false, 'subitems': []},
+      {'title': null, 'href': null, 'id': null},
+    ]);
+    expect(chapters.first.id, 'ch1.xhtml');
+    expect(chapters.last.title, '');
+    expect(chapters.last.subitems, isEmpty);
+  });
+
   test('parseChapterList tolerates non-string keys (web dartify output)', () {
     // dartify can yield Map<Object?, Object?>; parseChapterList must cope.
     final chapters = parseChapterList(<Object?, Object?>{

@@ -18,13 +18,17 @@ class EpubChapter {
   });
 
   factory EpubChapter.fromJson(Map<String, dynamic> json) => EpubChapter(
-        title: json['title'] as String,
-        href: json['href'] as String,
-        id: json['id'] as String,
-        subitems: (json['subitems'] as List<dynamic>)
+        title: _text(json['title']),
+        href: _text(json['href']),
+        // Optional in a book's NCX: the href stands in for a missing one.
+        id: _text(json['id'], orElse: _text(json['href'])),
+        subitems: (json['subitems'] as List<dynamic>? ?? const [])
             .map((e) => EpubChapter.fromJson(e as Map<String, dynamic>))
             .toList(),
       );
+
+  static String _text(Object? value, {String orElse = ''}) =>
+      value is String ? value : orElse;
 
   Map<String, dynamic> toJson() => {
         'title': title,
