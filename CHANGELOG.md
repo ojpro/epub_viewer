@@ -1,3 +1,15 @@
+## 2.2.2
+
+### 🐛 Fixes
+- iOS: the handles of a text selection can be dragged again. Turning link
+  previews off for the whole web view (`allowsLinkPreview: false`) also
+  stopped them; the previews of links and images are now turned off by a
+  style in the book, so holding one still opens nothing.
+- iOS: a swipe from the edge of the screen goes back again, unless the route
+  has it off (`PopScope`).
+- A book whose contents list has entries with no id, href or title still gets
+  its chapters.
+
 ## 2.2.1
 
 ### 📦 Size

@@ -126,7 +126,9 @@ class _IoEpubViewState extends State<_IoEpubView> {
     allowsInlineMediaPlayback: true,
     disableLongPressContextMenuOnLinks: false,
     iframeAllowFullscreen: true,
-    allowsLinkPreview: false,
+    // Not allowsLinkPreview: false, which on iOS also stops the selection's
+    // handles from being dragged. The book's styles turn the previews off
+    // (see epubView.js).
     verticalScrollBarEnabled: false,
     selectionGranularity: SelectionGranularity.CHARACTER,
     // Android serves books by interception (see EpubBookServer). Only book
